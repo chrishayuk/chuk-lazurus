@@ -13,6 +13,7 @@ class HFModelType(str, Enum):
 
     # Llama family
     LLAMA = "llama"
+    TINYMODEL = "tinymodel"
     MISTRAL = "mistral"
     MIXTRAL = "mixtral"
     CODELLAMA = "codellama"
@@ -64,6 +65,7 @@ class HFArchitecture(str, Enum):
 
     # Llama family
     LLAMA_FOR_CAUSAL_LM = "LlamaForCausalLM"
+    TINYMODEL_FOR_CAUSAL_LM = "TinyModelForCausalLM"
     MISTRAL_FOR_CAUSAL_LM = "MistralForCausalLM"
     MIXTRAL_FOR_CAUSAL_LM = "MixtralForCausalLM"
 

@@ -30,7 +30,7 @@ Usage:
     model = family_info.model_class(config)
 """
 
-from . import gemma, gpt2, granite, jamba, llama, llama4, mamba, qwen3, starcoder2
+from . import gemma, gpt2, granite, jamba, llama, llama4, mamba, qwen3, starcoder2, tinymodel
 from .registry import (
     FamilyInfo,
     IntrospectionHooks,
@@ -54,6 +54,7 @@ __all__ = [
     "mamba",
     "qwen3",
     "starcoder2",
+    "tinymodel",
     # Registry
     "ModelFamilyType",
     "ModelFamilyRegistry",

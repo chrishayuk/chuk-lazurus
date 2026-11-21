@@ -35,6 +35,7 @@ class ModelFamilyType(str, Enum):
 
     LLAMA = "llama"
     LLAMA4 = "llama4"
+    TINYMODEL = "tinymodel"
     GEMMA = "gemma"
     GRANITE = "granite"
     GRANITE_HYBRID = "granitemoehybrid"
@@ -54,6 +55,7 @@ class ModelFamilyType(str, Enum):
 MODEL_TYPE_PATTERNS = {
     # Exact matches first
     "llama4": ModelFamilyType.LLAMA4,
+    "tinymodel": ModelFamilyType.TINYMODEL,
     "granitemoehybrid": ModelFamilyType.GRANITE_HYBRID,
     "granite_hybrid": ModelFamilyType.GRANITE_HYBRID,
     "granite-hybrid": ModelFamilyType.GRANITE_HYBRID,
@@ -90,6 +92,7 @@ MODEL_TYPE_PATTERNS = {
 ARCHITECTURE_PATTERNS = {
     "Llama4ForCausalLM": ModelFamilyType.LLAMA4,
     "Llama4ForConditionalGeneration": ModelFamilyType.LLAMA4,
+    "TinyModelForCausalLM": ModelFamilyType.TINYMODEL,
     "LlamaForCausalLM": ModelFamilyType.LLAMA,
     "MistralForCausalLM": ModelFamilyType.LLAMA,
     "MixtralForCausalLM": ModelFamilyType.LLAMA,
@@ -224,6 +227,7 @@ class ModelFamilyRegistry:
             olmoe,
             qwen3,
             starcoder2,
+            tinymodel,
         )
 
         # Llama family
@@ -239,6 +243,19 @@ class ModelFamilyRegistry:
                     HFModelType.CODELLAMA.value,
                 ],
                 architectures=["LlamaForCausalLM", "MistralForCausalLM"],
+            )
+        )
+
+        # TinyModel v11 family. It is Llama-shaped, but scales token
+        # embeddings by sqrt(hidden_size), so loading it as plain Llama is
+        # numerically wrong even though all parameter shapes match.
+        self.register(
+            FamilyInfo(
+                family_type=ModelFamilyType.TINYMODEL,
+                config_class=tinymodel.TinyModelConfig,
+                model_class=tinymodel.TinyModelForCausalLM,
+                model_types=[HFModelType.TINYMODEL.value],
+                architectures=["TinyModelForCausalLM"],
             )
         )
 

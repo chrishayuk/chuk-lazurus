@@ -14,6 +14,7 @@ Design principles:
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 from dataclasses import dataclass
 from enum import Enum
@@ -239,7 +240,17 @@ class HFLoader:
         except ImportError as err:
             raise ImportError("transformers not installed. Run: pip install transformers") from err
 
-        tokenizer = AutoTokenizer.from_pretrained(str(model_path))
+        # TinyModel v11 must use the slow SentencePiece tokenizer. The fast
+        # Llama conversion changes its recovered whitespace-piece behaviour
+        # and fails to preserve CN7's explicitly assigned cell-token IDs.
+        config_path = Path(model_path) / "config.json"
+        model_type = None
+        if config_path.exists():
+            with open(config_path) as config_file:
+                model_type = json.load(config_file).get("model_type")
+        tokenizer = AutoTokenizer.from_pretrained(
+            str(model_path), use_fast=model_type != "tinymodel"
+        )
 
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
